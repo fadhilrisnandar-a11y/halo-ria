@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+
+    <title>Untuk Esther ♡</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- INTRO -->
+
+    <section class="intro" id="intro">
+
+        <div class="intro-content">
+
+            <div class="intro-heart">♡</div>
+
+            <p class="eyebrow">
+                A LITTLE SOMETHING FOR YOU
+            </p>
+
+            <h1>Hai, Esther.</h1>
+
+            <p class="intro-description">
+                Ada beberapa cerita yang ingin aku sampaikan.
+                Tentang kenangan, kebahagiaan, dan hal-hal
+                yang mungkin belum sempat aku ungkapkan.
+            </p>
+
+            <button id="openBook">
+                Buka suratku ♡
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- BUKU -->
+
+    <main id="bookSection" class="book-section hidden">
+
+        <div class="top-label">
+            <span>♡</span>
+            <p>A STORY FROM THE PAST</p>
+            <span>♡</span>
+        </div>
+
+        <div class="book-container">
+
+            <div id="book"></div>
+
+        </div>
+
+        <!-- NAVIGASI -->
+
+        <div class="book-controls">
+
+            <button id="prevBtn" aria-label="Halaman sebelumnya">
+                ‹
+            </button>
+
+            <span id="pageCounter">
+                Sampul
+            </span>
+
+            <button id="nextBtn" aria-label="Halaman berikutnya">
+                ›
+            </button>
+
+        </div>
+
+        <p class="instruction">
+            Tarik sudut halaman untuk membalik kertas ♡
+        </p>
+
+        <button id="closeBook" class="close-button">
+            Tutup buku
+        </button>
+
+    </main>
+
+
+    <!-- LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

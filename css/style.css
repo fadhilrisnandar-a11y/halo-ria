@@ -1,0 +1,424 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #111;
+    color: white;
+    font-family: 'Courier Prime', monospace;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* INTRO */
+
+.intro {
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+
+    background:
+        radial-gradient(circle at center, #303030, #111 75%);
+}
+
+.intro-content {
+    max-width: 470px;
+    animation: fadeIn 1.3s ease;
+}
+
+.intro-heart {
+    font-size: 35px;
+    margin-bottom: 25px;
+    color: #ddd;
+}
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #999;
+    margin-bottom: 30px;
+}
+
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 9vw, 75px);
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.intro-description {
+    font-size: 12px;
+    line-height: 2;
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+#openBook {
+    padding: 16px 32px;
+    border: 1px solid white;
+    background: white;
+    color: #111;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+#openBook:hover {
+    background: transparent;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* AREA BUKU */
+
+.book-section {
+    min-height: 100svh;
+    padding: 35px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.top-label {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    color: #999;
+    margin-bottom: 25px;
+}
+
+.top-label p {
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.top-label span {
+    font-size: 15px;
+}
+
+/* BOOK */
+
+.book-container {
+    width: min(900px, 96vw);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1800px;
+}
+
+#book {
+    width: 100%;
+    height: 560px;
+    margin: auto;
+}
+
+/* HALAMAN */
+
+.page {
+    background: #fffefa;
+    color: #383838;
+    overflow: hidden;
+}
+
+.paper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+
+    padding: 38px 30px 35px 55px;
+
+    background-color: #fffefa;
+
+    background-image:
+        linear-gradient(
+            transparent 31px,
+            #dce0e1 32px
+        );
+
+    background-size: 100% 32px;
+}
+
+.paper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 40px;
+    width: 1px;
+    background: #e6aaaa;
+}
+
+.holes {
+    position: absolute;
+    left: 12px;
+    top: 30px;
+    bottom: 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.holes span {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+
+    background: #e5e5e5;
+    border: 1px solid #ccc;
+
+    box-shadow: inset 1px 2px 3px #9995;
+}
+
+.page-number {
+    text-align: right;
+    color: #aaa;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.page-text {
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px;
+    line-height: 2.05;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* SAMPUL */
+
+.cover {
+    height: 100%;
+    width: 100%;
+
+    background:
+        linear-gradient(140deg, #414141, #151515 65%, #303030);
+
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    border: 1px solid #555;
+}
+
+.cover-inner {
+    width: 82%;
+    height: 85%;
+    border: 1px solid #777;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.cover-small {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #aaa;
+}
+
+.cover-heart {
+    font-size: 45px;
+    margin: 25px 0;
+}
+
+.cover-name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 48px;
+}
+
+.cover-caption {
+    color: #aaa;
+    font-size: 9px;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+.back-cover-text {
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+}
+
+/* TOMBOL */
+
+.book-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin-top: 35px;
+}
+
+.book-controls button {
+    width: 45px;
+    height: 42px;
+
+    border: 1px solid #666;
+    background: transparent;
+
+    color: white;
+    font-size: 30px;
+
+    cursor: pointer;
+    transition: .25s;
+}
+
+.book-controls button:hover:not(:disabled) {
+    background: white;
+    color: black;
+}
+
+.book-controls button:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+#pageCounter {
+    color: #aaa;
+    font-size: 11px;
+}
+
+.instruction {
+    color: #888;
+    font-size: 10px;
+    text-align: center;
+    margin-top: 20px;
+    line-height: 1.8;
+    padding: 0 15px;
+}
+
+.close-button {
+    margin-top: 22px;
+    background: none;
+    border: none;
+    color: #888;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.close-button:hover {
+    color: white;
+}
+
+/* ANIMASI */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    .book-section {
+        padding: 30px 8px;
+    }
+
+    #book {
+        height: 490px;
+    }
+
+    .book-container {
+        width: 98vw;
+    }
+
+    .paper {
+        padding: 35px 18px 25px 48px;
+    }
+
+    .paper::before {
+        left: 36px;
+    }
+
+    .holes {
+        left: 12px;
+    }
+
+    .holes span {
+        width: 12px;
+        height: 12px;
+    }
+
+    .page-text {
+        font-size: 11px;
+        line-height: 1.95;
+    }
+
+    .cover-name {
+        font-size: 37px;
+    }
+
+    .book-controls {
+        margin-top: 25px;
+        gap: 25px;
+    }
+
+    .instruction {
+        max-width: 300px;
+    }
+}
+
+
+/* OPTIMASI MOBILE */
+
+@media (max-width: 600px) {
+    #book {
+        width: 100%;
+        height: min(72svh, 520px);
+        min-height: 390px;
+    }
+
+    .book-container {
+        width: 100%;
+        padding: 0 5px;
+    }
+
+    .paper {
+        padding: 30px 12px 25px 43px;
+    }
+
+    .page-text {
+        font-size: 10px;
+        line-height: 1.85;
+    }
+
+    .page-number {
+        font-size: 8px;
+    }
+
+    .book-controls button {
+        width: 42px;
+        height: 42px;
+    }
+
+    .instruction {
+        font-size: 9px;
+    }
+}
