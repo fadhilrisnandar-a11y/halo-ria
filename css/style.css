@@ -1,4 +1,8 @@
 
+/* =====================================
+   GLOBAL
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,7 +11,7 @@
 
 body {
     min-height: 100vh;
-    background: #111;
+    background: #100b13;
     color: white;
     font-family: 'Courier Prime', monospace;
     overflow-x: hidden;
@@ -17,85 +21,272 @@ body {
     display: none !important;
 }
 
-/* INTRO */
+
+/* =====================================
+   INTRO
+===================================== */
 
 .intro {
+    min-height: 100vh;
     min-height: 100svh;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     text-align: center;
     padding: 25px;
 
     background:
-        radial-gradient(circle at center, #303030, #111 75%);
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(103, 48, 78, 0.28),
+            transparent 55%
+        ),
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(90, 45, 75, 0.17),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            #1c111d,
+            #100b13 55%,
+            #08070b
+        );
+
+    transition: opacity 1s ease,
+                transform 1s ease;
+}
+
+.intro.intro-leaving {
+    opacity: 0;
+    transform: scale(1.04);
+    pointer-events: none;
+}
+
+#animationCanvas {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;
+    pointer-events: none;
 }
 
 .intro-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
     max-width: 470px;
-    animation: fadeIn 1.3s ease;
+
+    animation: fadeIn 1.5s ease;
 }
 
 .intro-heart {
-    font-size: 35px;
+    font-size: 43px;
     margin-bottom: 25px;
-    color: #ddd;
+
+    color: #ffb6d2;
+
+    text-shadow:
+        0 0 10px rgba(255, 140, 190, 0.6),
+        0 0 30px rgba(255, 140, 190, 0.35);
+
+    animation: heartBeat 2s infinite ease-in-out;
 }
 
 .eyebrow {
     font-size: 9px;
-    letter-spacing: 4px;
-    color: #999;
-    margin-bottom: 30px;
+    letter-spacing: 5px;
+
+    color: #e5a9c1;
+    margin-bottom: 25px;
 }
 
 .intro h1 {
     font-family: 'Playfair Display', serif;
+
     font-size: clamp(45px, 9vw, 75px);
     font-weight: 500;
-    margin-bottom: 25px;
+
+    color: #fff2f7;
+
+    margin-bottom: 18px;
+
+    text-shadow:
+        0 0 20px rgba(255, 180, 210, 0.18);
+}
+
+.intro-line {
+    width: 65px;
+    height: 1px;
+
+    margin: 0 auto 25px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #e8a8c2,
+        transparent
+    );
 }
 
 .intro-description {
     font-size: 12px;
-    line-height: 2;
-    color: #aaa;
+    line-height: 2.1;
+
+    color: #c2afb9;
+
     margin-bottom: 35px;
 }
 
 #openBook {
-    padding: 16px 32px;
-    border: 1px solid white;
-    background: white;
-    color: #111;
+    position: relative;
+
+    padding: 16px 35px;
+
+    border: 1px solid #e9b4cb;
+    border-radius: 3px;
+
+    background: rgba(255, 190, 215, 0.95);
+    color: #26131d;
+
     font-family: inherit;
     font-size: 12px;
+
     cursor: pointer;
-    transition: .3s;
+
+    transition: all 0.3s ease;
+
+    animation: romanticGlow 2.5s infinite ease-in-out;
 }
 
 #openBook:hover {
     background: transparent;
-    color: white;
-    transform: translateY(-3px);
+    color: #ffd5e6;
+
+    transform: translateY(-4px);
 }
 
-/* AREA BUKU */
+#openBook:active {
+    transform: scale(0.96);
+}
 
-.book-section {
-    min-height: 100svh;
-    padding: 35px 10px;
+.intro-footer {
+    margin-top: 38px;
+
+    font-size: 8px;
+    letter-spacing: 3px;
+
+    color: #8e7584;
+}
+
+.intro-bottom {
+    position: absolute;
+
+    bottom: 25px;
+    left: 0;
+    right: 0;
+
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 15px;
+
+    color: #a9879b;
+    font-size: 8px;
+    letter-spacing: 3px;
+
+    z-index: 2;
+}
+
+.intro-bottom span:first-child,
+.intro-bottom span:last-child {
+    color: #f2b4d0;
+}
+
+
+/* =====================================
+   INTRO ANIMATIONS
+===================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes romanticGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 8px rgba(255, 160, 195, 0.2);
+    }
+
+    50% {
+        box-shadow:
+            0 0 18px rgba(255, 160, 195, 0.5),
+            0 0 35px rgba(255, 160, 195, 0.18);
+    }
+}
+
+
+/* =====================================
+   AREA BUKU
+===================================== */
+
+.book-section {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 35px 10px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #30202d,
+            #100b13 75%
+        );
+
+    animation: fadeIn 0.8s ease;
 }
 
 .top-label {
     display: flex;
     gap: 13px;
+
     align-items: center;
-    color: #999;
+
+    color: #d5a8bd;
     margin-bottom: 25px;
 }
 
@@ -106,15 +297,21 @@ body {
 
 .top-label span {
     font-size: 15px;
+    color: #eeb5ce;
 }
 
-/* BOOK */
+
+/* =====================================
+   BOOK
+===================================== */
 
 .book-container {
     width: min(900px, 96vw);
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     perspective: 1800px;
 }
 
@@ -124,7 +321,10 @@ body {
     margin: auto;
 }
 
-/* HALAMAN */
+
+/* =====================================
+   HALAMAN KERTAS
+===================================== */
 
 .page {
     background: #fffefa;
@@ -135,6 +335,7 @@ body {
 .paper {
     width: 100%;
     height: 100%;
+
     position: relative;
 
     padding: 38px 30px 35px 55px;
@@ -152,16 +353,21 @@ body {
 
 .paper::before {
     content: "";
+
     position: absolute;
+
     top: 0;
     bottom: 0;
     left: 40px;
+
     width: 1px;
+
     background: #e6aaaa;
 }
 
 .holes {
     position: absolute;
+
     left: 12px;
     top: 30px;
     bottom: 30px;
@@ -174,6 +380,7 @@ body {
 .holes span {
     width: 13px;
     height: 13px;
+
     border-radius: 50%;
 
     background: #e5e5e5;
@@ -184,46 +391,83 @@ body {
 
 .page-number {
     text-align: right;
+
     color: #aaa;
     font-size: 9px;
     letter-spacing: 2px;
+
     margin-bottom: 18px;
 }
 
 .page-text {
     font-family: 'Courier Prime', monospace;
+
     font-size: 13px;
     line-height: 2.05;
+
     white-space: pre-line;
     overflow-wrap: anywhere;
+    scrollbar-color: #b88b91 transparent;
+    color: #383838;
+    padding-right: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #b88b91 transparent;
+    overflow-y: auto;
+    max-height: 360px;
 }
 
-/* SAMPUL */
+.page-text::-webkit-scrollbar {
+    width: 5px;
+}
+
+.page-text::-webkit-scrollbar-thumb {
+    background: #b88b91;
+    border-radius: 10px;
+}
+
+.page-text::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+
+
+/* =====================================
+   SAMPUL BUKU
+===================================== */
 
 .cover {
     height: 100%;
     width: 100%;
 
     background:
-        linear-gradient(140deg, #414141, #151515 65%, #303030);
+        linear-gradient(
+            140deg,
+            #563448,
+            #1b101a 65%,
+            #412639
+        );
 
     color: white;
 
     display: flex;
     justify-content: center;
     align-items: center;
+
     text-align: center;
 
-    border: 1px solid #555;
+    border: 1px solid #79546a;
 }
 
 .cover-inner {
     width: 82%;
     height: 85%;
-    border: 1px solid #777;
+
+    border: 1px solid #a77a91;
 
     display: flex;
     flex-direction: column;
+
     justify-content: center;
     align-items: center;
 }
@@ -231,38 +475,55 @@ body {
 .cover-small {
     font-size: 9px;
     letter-spacing: 4px;
-    color: #aaa;
+
+    color: #e4bfd0;
 }
 
 .cover-heart {
     font-size: 45px;
     margin: 25px 0;
+
+    color: #ffb6d2;
+
+    text-shadow: 0 0 20px #ff9bc5;
 }
 
 .cover-name {
     font-family: 'Playfair Display', serif;
+
     font-style: italic;
     font-size: 48px;
+
+    color: #fff0f6;
 }
 
 .cover-caption {
-    color: #aaa;
+    color: #d5a9bd;
+
     font-size: 9px;
     margin-top: 15px;
+
     letter-spacing: 2px;
 }
 
 .back-cover-text {
     font-family: 'Caveat', cursive;
+
     font-size: 32px;
+    color: #ffe0ec;
 }
 
-/* TOMBOL */
+
+/* =====================================
+   NAVIGASI
+===================================== */
 
 .book-controls {
     display: flex;
+
     justify-content: center;
     align-items: center;
+
     gap: 35px;
     margin-top: 35px;
 }
@@ -271,86 +532,109 @@ body {
     width: 45px;
     height: 42px;
 
-    border: 1px solid #666;
+    border: 1px solid #b58ca2;
+    border-radius: 3px;
+
     background: transparent;
 
-    color: white;
+    color: #f7d5e4;
     font-size: 30px;
 
     cursor: pointer;
-    transition: .25s;
+    transition: 0.25s;
 }
 
 .book-controls button:hover:not(:disabled) {
-    background: white;
-    color: black;
+    background: #f7d5e4;
+    color: #21121b;
 }
 
 .book-controls button:disabled {
-    opacity: .3;
+    opacity: 0.3;
     cursor: not-allowed;
 }
 
 #pageCounter {
-    color: #aaa;
+    color: #d2b0c1;
     font-size: 11px;
 }
 
 .instruction {
-    color: #888;
+    color: #a88a9c;
+
     font-size: 10px;
     text-align: center;
+
     margin-top: 20px;
+
     line-height: 1.8;
     padding: 0 15px;
 }
 
 .close-button {
     margin-top: 22px;
+
     background: none;
     border: none;
-    color: #888;
+
+    color: #bd9aae;
+
     font-family: inherit;
     font-size: 11px;
+
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .close-button:hover {
-    color: white;
+    color: #fff0f6;
 }
 
-/* ANIMASI */
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .intro {
+        padding: 22px;
     }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    .intro-content {
+        max-width: 340px;
     }
-}
 
-/* MOBILE */
+    .intro h1 {
+        font-size: 48px;
+    }
 
-@media(max-width: 600px) {
+    .intro-description {
+        font-size: 11px;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
 
     .book-section {
         padding: 30px 8px;
     }
 
     #book {
-        height: 490px;
+        width: 100%;
+        height: min(72svh, 520px);
+        min-height: 390px;
     }
 
     .book-container {
         width: 98vw;
+        padding: 0 5px;
     }
 
     .paper {
-        padding: 35px 18px 25px 48px;
+        padding: 30px 12px 25px 43px;
     }
 
     .paper::before {
@@ -367,8 +651,12 @@ body {
     }
 
     .page-text {
-        font-size: 11px;
-        line-height: 1.95;
+        font-size: 10px;
+        line-height: 1.85;
+    }
+
+    .page-number {
+        font-size: 8px;
     }
 
     .cover-name {
@@ -380,45 +668,34 @@ body {
         gap: 25px;
     }
 
-    .instruction {
-        max-width: 300px;
-    }
-}
-
-
-/* OPTIMASI MOBILE */
-
-@media (max-width: 600px) {
-    #book {
-        width: 100%;
-        height: min(72svh, 520px);
-        min-height: 390px;
-    }
-
-    .book-container {
-        width: 100%;
-        padding: 0 5px;
-    }
-
-    .paper {
-        padding: 30px 12px 25px 43px;
-    }
-
-    .page-text {
-        font-size: 10px;
-        line-height: 1.85;
-    }
-
-    .page-number {
-        font-size: 8px;
-    }
-
     .book-controls button {
         width: 42px;
         height: 42px;
     }
 
     .instruction {
+        max-width: 300px;
         font-size: 9px;
+    }
+}
+
+
+/* =====================================
+   REDUCE MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+    .intro,
+    #openBook {
+        transition: none;
     }
 }

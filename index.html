@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#111111">
+    <meta name="theme-color" content="#100b13">
 
     <title>Untuk Esther ♡</title>
 
@@ -22,6 +22,8 @@
 
     <section class="intro" id="intro">
 
+        <canvas id="animationCanvas"></canvas>
+
         <div class="intro-content">
 
             <div class="intro-heart">♡</div>
@@ -31,6 +33,8 @@
             </p>
 
             <h1>Hai, Esther.</h1>
+
+            <div class="intro-line"></div>
 
             <p class="intro-description">
                 Ada beberapa cerita yang ingin aku sampaikan.
@@ -42,6 +46,16 @@
                 Buka suratku ♡
             </button>
 
+            <p class="intro-footer">
+                MADE WITH LOVE, JUST FOR YOU
+            </p>
+
+        </div>
+
+        <div class="intro-bottom">
+            <span>✦</span>
+            <span>A LITTLE MEMORY</span>
+            <span>✦</span>
         </div>
 
     </section>
@@ -72,7 +86,7 @@
             </button>
 
             <span id="pageCounter">
-                Sampul
+                Sampul depan
             </span>
 
             <button id="nextBtn" aria-label="Halaman berikutnya">
@@ -92,7 +106,7 @@
     </main>
 
 
-    <!-- LIBRARY -->
+    <!-- PAGE FLIP LIBRARY -->
 
     <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 

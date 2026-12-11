@@ -1,3 +1,7 @@
+/* =====================================
+   CERITA UNTUK ESTHER
+===================================== */
+
 const stories = [
   `Hai, kamu.
 
@@ -100,9 +104,16 @@ Dari aku,
 Fadhiil ♡`,
 ];
 
+/* =====================================
+   ELEMENT HTML
+===================================== */
+
 const intro = document.getElementById("intro");
 const section = document.getElementById("bookSection");
 const bookElement = document.getElementById("book");
+
+const canvas = document.getElementById("animationCanvas");
+const ctx = canvas.getContext("2d");
 
 const openButton = document.getElementById("openBook");
 const closeButton = document.getElementById("closeBook");
@@ -112,31 +123,342 @@ const nextButton = document.getElementById("nextBtn");
 
 const counter = document.getElementById("pageCounter");
 
+/* =====================================
+   VARIABEL BUKU
+===================================== */
+
 let pageFlip = null;
 let isInitialized = false;
+let isOpening = false;
 
-// MEMBUAT HALAMAN KERTAS
+/* =====================================
+   ANIMASI SAKURA DAN KEMBANG API
+===================================== */
+
+let width = 0;
+let height = 0;
+
+let animationId = null;
+let lastFirework = 0;
+let lastTime = 0;
+
+const petals = [];
+const stars = [];
+const fireworks = [];
+
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+function random(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+// Mengatur ukuran canvas
+
+function resizeCanvas() {
+  const rect = intro.getBoundingClientRect();
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  width = rect.width;
+  height = rect.height;
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+// Membuat kelopak sakura
+
+function createPetal() {
+  return {
+    x: random(0, width),
+    y: random(-height, height),
+
+    size: random(5, 10),
+
+    speed: random(0.5, 1.4),
+    sway: random(0.5, 1.8),
+
+    rotation: random(0, Math.PI * 2),
+    rotationSpeed: random(-0.025, 0.025),
+
+    opacity: random(0.3, 0.8),
+
+    color: Math.random() > 0.5 ? "#ffb7d5" : "#ffe1ed",
+  };
+}
+
+// Membuat bintang
+
+function createStars() {
+  stars.length = 0;
+
+  for (let i = 0; i < 45; i++) {
+    stars.push({
+      x: random(0, width),
+      y: random(0, height),
+
+      size: random(0.5, 1.8),
+
+      opacity: random(0.2, 0.8),
+      speed: random(0.01, 0.035),
+    });
+  }
+}
+
+// Menggambar kelopak
+
+function drawPetal(p) {
+  ctx.save();
+
+  ctx.translate(p.x, p.y);
+  ctx.rotate(p.rotation);
+
+  ctx.globalAlpha = p.opacity;
+  ctx.fillStyle = p.color;
+
+  ctx.beginPath();
+
+  ctx.ellipse(0, 0, p.size * 0.55, p.size, 0, 0, Math.PI * 2);
+
+  ctx.fill();
+  ctx.restore();
+}
+
+// Menggambar dan menggerakkan kelopak
+
+function updatePetals(delta) {
+  const factor = delta / 16.67;
+
+  petals.forEach((p, index) => {
+    p.y += p.speed * factor;
+
+    p.x += Math.sin(p.y * 0.012) * p.sway * factor;
+
+    p.rotation += p.rotationSpeed * factor;
+
+    if (p.y > height + 20) {
+      petals[index] = createPetal();
+      petals[index].y = -20;
+    }
+
+    drawPetal(p);
+  });
+}
+
+// Membuat kembang api
+
+function createFirework() {
+  const x = random(width * 0.12, width * 0.88);
+  const y = random(height * 0.1, height * 0.5);
+
+  const colors = ["#ff9ecb", "#ffd6e7", "#ffe6a6", "#ffffff", "#e9b7ff"];
+
+  const color = colors[Math.floor(Math.random() * colors.length)];
+
+  const count = 42;
+
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count;
+    const speed = random(0.8, 3);
+
+    fireworks.push({
+      x,
+      y,
+
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+
+      life: 1,
+      decay: random(0.012, 0.025),
+
+      size: random(1, 2.5),
+      color,
+    });
+  }
+}
+
+// Menggambar kembang api
+
+function drawFireworks(delta) {
+  const factor = delta / 16.67;
+
+  for (let i = fireworks.length - 1; i >= 0; i--) {
+    const p = fireworks[i];
+
+    p.x += p.vx * factor;
+    p.y += p.vy * factor;
+
+    p.vx *= Math.pow(0.985, factor);
+    p.vy *= Math.pow(0.985, factor);
+
+    p.vy += 0.015 * factor;
+
+    p.life -= p.decay * factor;
+
+    if (p.life <= 0) {
+      fireworks.splice(i, 1);
+      continue;
+    }
+
+    ctx.globalAlpha = p.life;
+
+    ctx.fillStyle = p.color;
+
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = p.color;
+
+    ctx.beginPath();
+
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+    ctx.fill();
+  }
+
+  ctx.globalAlpha = 1;
+  ctx.shadowBlur = 0;
+}
+
+// Menggambar bintang berkelap-kelip
+
+function drawStars(delta) {
+  const factor = delta / 16.67;
+
+  stars.forEach((star) => {
+    star.opacity += star.speed * factor;
+
+    if (star.opacity > 0.9 || star.opacity < 0.15) {
+      star.speed *= -1;
+    }
+
+    ctx.globalAlpha = star.opacity;
+
+    ctx.fillStyle = "#fff0f6";
+
+    ctx.beginPath();
+
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+
+    ctx.fill();
+  });
+
+  ctx.globalAlpha = 1;
+}
+
+// Loop animasi
+
+function animate(time) {
+  if (document.hidden || intro.classList.contains("intro-leaving")) {
+    animationId = null;
+    return;
+  }
+
+  const delta = Math.min(time - (lastTime || time), 32);
+
+  lastTime = time;
+
+  ctx.clearRect(0, 0, width, height);
+
+  drawStars(delta);
+  updatePetals(delta);
+  drawFireworks(delta);
+
+  // Kembang api muncul setiap beberapa detik
+
+  if (time - lastFirework > random(1600, 3000)) {
+    createFirework();
+    lastFirework = time;
+  }
+
+  animationId = requestAnimationFrame(animate);
+}
+
+// Memulai animasi
+
+function startAnimation() {
+  if (reducedMotion || animationId !== null) return;
+
+  lastTime = 0;
+  animationId = requestAnimationFrame(animate);
+}
+
+// Menghentikan animasi
+
+function stopAnimation() {
+  if (animationId !== null) {
+    cancelAnimationFrame(animationId);
+    animationId = null;
+  }
+}
+
+// Inisialisasi animasi
+
+function initializeAnimation() {
+  resizeCanvas();
+
+  petals.length = 0;
+
+  for (let i = 0; i < 32; i++) {
+    petals.push(createPetal());
+  }
+
+  createStars();
+
+  startAnimation();
+}
+
+window.addEventListener("resize", () => {
+  resizeCanvas();
+  createStars();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    stopAnimation();
+  } else if (!intro.classList.contains("intro-leaving")) {
+    startAnimation();
+  }
+});
+
+/* =====================================
+   MEMBUAT HALAMAN KERTAS
+===================================== */
+
 function createPaper(content, number) {
   const page = document.createElement("div");
+
   page.className = "page";
 
   const paper = document.createElement("div");
+
   paper.className = "paper";
 
   const holes = document.createElement("div");
+
   holes.className = "holes";
 
   for (let i = 0; i < 5; i++) {
     const hole = document.createElement("span");
+
     holes.appendChild(hole);
   }
 
   const pageNumber = document.createElement("div");
+
   pageNumber.className = "page-number";
+
   pageNumber.textContent = `PAGE ${number}`;
 
   const text = document.createElement("div");
+
   text.className = "page-text";
+
   text.textContent = content;
 
   paper.appendChild(holes);
@@ -148,23 +470,32 @@ function createPaper(content, number) {
   return page;
 }
 
-// MEMBUAT SAMPUL
+/* =====================================
+   MEMBUAT SAMPUL
+===================================== */
+
 function createCover(back = false) {
   const page = document.createElement("div");
+
   page.className = "page";
   page.dataset.density = "hard";
 
   const cover = document.createElement("div");
+
   cover.className = "cover";
 
   const inner = document.createElement("div");
+
   inner.className = "cover-inner";
 
   if (!back) {
     inner.innerHTML = `
             <div class="cover-small">A LITTLE STORY</div>
+
             <div class="cover-heart">♡</div>
+
             <div class="cover-name">Esther</div>
+
             <div class="cover-caption">
                 SOME MEMORIES NEVER FADE
             </div>
@@ -174,6 +505,7 @@ function createCover(back = false) {
             <div class="back-cover-text">
                 Terima kasih, Esther ♡
             </div>
+
             <div class="cover-caption">
                 FROM FADHIIL
             </div>
@@ -186,11 +518,15 @@ function createCover(back = false) {
   return page;
 }
 
-// UPDATE NOMOR HALAMAN
+/* =====================================
+   UPDATE NOMOR HALAMAN
+===================================== */
+
 function updateCounter() {
   if (!pageFlip) return;
 
   const current = pageFlip.getCurrentPageIndex();
+
   const last = stories.length + 1;
 
   if (current === 0) {
@@ -205,22 +541,31 @@ function updateCounter() {
   nextButton.disabled = current === last;
 }
 
-// MEMBUAT BUKU
+/* =====================================
+   MEMBUAT BUKU
+===================================== */
+
 function initializeBook() {
   if (isInitialized) return;
 
-  if (!window.St || !St.PageFlip) {
+  if (!window.St || !window.St.PageFlip) {
     alert("Buku gagal dimuat. Periksa koneksi internet kamu.");
     return;
   }
 
   const pages = [];
 
+  // Sampul depan
+
   pages.push(createCover(false));
+
+  // Isi cerita
 
   stories.forEach((story, index) => {
     pages.push(createPaper(story, index + 1));
   });
+
+  // Sampul belakang
 
   pages.push(createCover(true));
 
@@ -272,45 +617,84 @@ function initializeBook() {
   updateCounter();
 }
 
-// BUKA BUKU
+/* =====================================
+   BUKA BUKU
+===================================== */
+
 openButton.addEventListener("click", () => {
-  intro.classList.add("hidden");
-  section.classList.remove("hidden");
+  if (isOpening) return;
 
-  initializeBook();
+  isOpening = true;
 
-  if (pageFlip) {
-    setTimeout(() => {
-      pageFlip.flipNext();
-    }, 600);
-  }
+  stopAnimation();
+
+  intro.classList.add("intro-leaving");
+
+  setTimeout(() => {
+    intro.classList.add("hidden");
+
+    section.classList.remove("hidden");
+
+    initializeBook();
+
+    if (pageFlip) {
+      setTimeout(() => {
+        pageFlip.flipNext();
+      }, 500);
+    } else {
+      isOpening = false;
+    }
+
+    isOpening = false;
+  }, 850);
 });
 
-// HALAMAN SELANJUTNYA
+/* =====================================
+   HALAMAN SELANJUTNYA
+===================================== */
+
 nextButton.addEventListener("click", () => {
   if (pageFlip) {
     pageFlip.flipNext();
   }
 });
 
-// HALAMAN SEBELUMNYA
+/* =====================================
+   HALAMAN SEBELUMNYA
+===================================== */
+
 prevButton.addEventListener("click", () => {
   if (pageFlip) {
     pageFlip.flipPrev();
   }
 });
 
-// TUTUP BUKU
+/* =====================================
+   TUTUP BUKU
+===================================== */
+
 closeButton.addEventListener("click", () => {
   if (pageFlip) {
     pageFlip.flip(0);
   }
 
   section.classList.add("hidden");
+
   intro.classList.remove("hidden");
+  intro.classList.remove("intro-leaving");
+
+  isOpening = false;
+
+  startAnimation();
 
   window.scrollTo({
     top: 0,
     behavior: "smooth",
   });
 });
+
+/* =====================================
+   JALANKAN WEBSITE
+===================================== */
+
+initializeAnimation();
